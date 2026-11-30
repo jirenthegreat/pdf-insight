@@ -51,7 +51,11 @@ async function ocrFromPdf(file: File): Promise<string> {
     const ctx = canvas.getContext("2d");
     if (!ctx) continue;
 
-    await page.render({ canvasContext: ctx, viewport, canvas } as unknown as Parameters<typeof page.render>[0]).promise;
+    await page.render({
+      canvasContext: ctx,
+      viewport,
+      canvas,
+    } as unknown as Parameters<typeof page.render>[0]).promise;
 
     const dataUrl = canvas.toDataURL("image/png");
     const {

@@ -26,6 +26,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: npx eslint src/
       - run: npx tsc --noEmit
       - run: npx prettier --check "src/**/*.{ts,tsx}"
 

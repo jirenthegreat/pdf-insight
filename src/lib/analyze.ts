@@ -51,26 +51,32 @@ function mergeResults(
   const uniqueKeyPoints = [...new Set(allKeyPoints)].slice(0, 7);
 
   // Merge entities — unique
-  const allOrgs = [...new Set(results.flatMap((r) => r.entities.organizations))];
+  const allOrgs = [
+    ...new Set(results.flatMap((r) => r.entities.organizations)),
+  ];
   const allPeople = [...new Set(results.flatMap((r) => r.entities.people))];
 
   // Merge amounts — deduplicate by value+currency+context
   const amountKeys = new Set<string>();
-  const allAmounts = results.flatMap((r) => r.amounts).filter((a) => {
-    const key = `${a.value}-${a.currency}-${a.context}`;
-    if (amountKeys.has(key)) return false;
-    amountKeys.add(key);
-    return true;
-  });
+  const allAmounts = results
+    .flatMap((r) => r.amounts)
+    .filter((a) => {
+      const key = `${a.value}-${a.currency}-${a.context}`;
+      if (amountKeys.has(key)) return false;
+      amountKeys.add(key);
+      return true;
+    });
 
   // Merge dates — deduplicate by date+context
   const dateKeys = new Set<string>();
-  const allDates = results.flatMap((r) => r.dates).filter((d) => {
-    const key = `${d.date}-${d.context}`;
-    if (dateKeys.has(key)) return false;
-    dateKeys.add(key);
-    return true;
-  });
+  const allDates = results
+    .flatMap((r) => r.dates)
+    .filter((d) => {
+      const key = `${d.date}-${d.context}`;
+      if (dateKeys.has(key)) return false;
+      dateKeys.add(key);
+      return true;
+    });
 
   // Merge keywords — unique
   const allKeywords = [...new Set(results.flatMap((r) => r.keywords))];
@@ -80,7 +86,7 @@ function mergeResults(
   const combinedSummary =
     summaries.length <= 1
       ? summaries[0] || ""
-      : summaries.slice(0, 2).join(" ") ;
+      : summaries.slice(0, 2).join(" ");
 
   return {
     document: {
@@ -89,7 +95,8 @@ function mergeResults(
       pages: pageCount,
     },
     summary: combinedSummary,
-    keyPoints: uniqueKeyPoints.length >= 3 ? uniqueKeyPoints : allKeyPoints.slice(0, 3),
+    keyPoints:
+      uniqueKeyPoints.length >= 3 ? uniqueKeyPoints : allKeyPoints.slice(0, 3),
     entities: {
       organizations: allOrgs,
       people: allPeople,

@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import type { AnalysisResult } from "../../types/analysis";
-import { addToHistory, clearHistory, getHistory, removeFromHistory } from "../history";
+import {
+  addToHistory,
+  clearHistory,
+  getHistory,
+  removeFromHistory,
+} from "../history";
 
 const mockResult: AnalysisResult = {
   document: {

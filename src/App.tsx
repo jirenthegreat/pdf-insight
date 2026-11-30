@@ -27,7 +27,7 @@ export default function App() {
     try {
       const { text, pageCount, usedOcr } = await extractTextFromPdf(
         file,
-        (_page, _total) => {
+        () => {
           setState((prev) =>
             prev.status === "loading"
               ? { ...prev, progress: "Rozpoznawanie tekstu (OCR)..." }
@@ -130,10 +130,7 @@ export default function App() {
           </>
         )}
         {state.status === "loading" && (
-          <LoadingState
-            fileName={state.fileName}
-            progress={state.progress}
-          />
+          <LoadingState fileName={state.fileName} progress={state.progress} />
         )}
         {state.status === "error" && (
           <ErrorState message={state.message} onRetry={handleRetry} />

@@ -15,14 +15,11 @@ export function AnalysisHistory({ onSelect }: AnalysisHistoryProps) {
   const [entries, setEntries] = useState<HistoryEntry[]>(() => getHistory());
   const [expanded, setExpanded] = useState(false);
 
-  const handleRemove = useCallback(
-    (e: React.MouseEvent, id: string) => {
-      e.stopPropagation();
-      removeFromHistory(id);
-      setEntries(getHistory());
-    },
-    [],
-  );
+  const handleRemove = useCallback((e: React.MouseEvent, id: string) => {
+    e.stopPropagation();
+    removeFromHistory(id);
+    setEntries(getHistory());
+  }, []);
 
   const handleClear = useCallback(() => {
     clearHistory();
@@ -102,8 +99,8 @@ export function AnalysisHistory({ onSelect }: AnalysisHistoryProps) {
                 <span className="history-item-meta">
                   {truncateType(entry.result.document.type)} &middot;{" "}
                   {entry.result.document.pages}{" "}
-                  {entry.result.document.pages === 1 ? "strona" : "stron"} &middot;{" "}
-                  {formatDate(entry.analyzedAt)}
+                  {entry.result.document.pages === 1 ? "strona" : "stron"}{" "}
+                  &middot; {formatDate(entry.analyzedAt)}
                 </span>
               </div>
               <button
@@ -118,11 +115,7 @@ export function AnalysisHistory({ onSelect }: AnalysisHistoryProps) {
             </button>
           ))}
 
-          <button
-            type="button"
-            className="history-clear"
-            onClick={handleClear}
-          >
+          <button type="button" className="history-clear" onClick={handleClear}>
             Wyczyść historię
           </button>
         </div>
