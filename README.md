@@ -94,7 +94,7 @@ npx vercel dev
 - Vitest (testy jednostkowe)
 - ESLint + Prettier (linting + formatowanie)
 - Vercel Serverless Functions (backend)
-- GitHub Actions CI/CD (lint → test → build → deploy)
+- GitHub Actions CI/CD (lint → tsc → build → deploy)
 
 ## Znane ograniczenia
 
