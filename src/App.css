@@ -539,3 +539,130 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ===== History Panel ===== */
+.history-panel {
+  margin-top: 1.5rem;
+  width: 100%;
+  max-width: 540px;
+}
+
+.history-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #4a5568;
+  transition: all 0.2s;
+}
+
+.history-toggle:hover {
+  background: #edf2f7;
+  border-color: #cbd5e0;
+}
+
+.history-chevron {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+
+.history-chevron.expanded {
+  transform: rotate(180deg);
+}
+
+.history-list {
+  margin-top: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.history-item:last-of-type {
+  border-bottom: none;
+}
+
+.history-item:hover {
+  background: #f7fafc;
+}
+
+.history-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.history-item-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #2d3748;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-item-meta {
+  font-size: 0.75rem;
+  color: #718096;
+}
+
+.history-item-remove {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #a0aec0;
+  font-size: 1.1rem;
+  transition: all 0.15s;
+}
+
+.history-item-remove:hover {
+  background: #fed7d7;
+  color: #e53e3e;
+}
+
+.history-clear {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  background: #f8f9fa;
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: #718096;
+  transition: all 0.15s;
+}
+
+.history-clear:hover {
+  background: #fed7d7;
+  color: #e53e3e;
+}
