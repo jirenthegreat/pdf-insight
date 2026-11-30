@@ -98,10 +98,11 @@ export default async function handler(
     return;
   }
 
-  const { text, fileName, pageCount } = req.body as {
+  const { text, fileName, pageCount, chunkInfo } = req.body as {
     text?: string;
     fileName?: string;
     pageCount?: number;
+    chunkInfo?: { current: number; total: number };
   };
 
   if (!text || typeof text !== "string") {
@@ -131,7 +132,7 @@ export default async function handler(
           { role: "system", content: SYSTEM_PROMPT },
           {
             role: "user",
-            content: `Plik: ${fileName || "dokument.pdf"}\nStrony: ${pageCount || "nieznane"}\n\nTreść dokumentu:\n${text}`,
+            content: `Plik: ${fileName || "dokument.pdf"}\nStrony: ${pageCount || "nieznane"}${chunkInfo ? `\nFragment: ${chunkInfo.current}/${chunkInfo.total}` : ""}\n\nTreść dokumentu:\n${text}`,
           },
         ],
         temperature: 0.1,
