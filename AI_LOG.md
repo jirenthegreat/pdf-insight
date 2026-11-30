@@ -2,9 +2,10 @@
 
 ## Narzędzia AI wykorzystane w projekcie
 
-- **Claude (Anthropic)** — generowanie scaffoldu, architektury, komponentów React, konfiguracji CI/CD
+- **Claude (Anthropic)** — generowanie scaffoldu, architektury, komponentów React, konfiguracji CI/CD, implementacja chunkingu, historii i OCR
 - **Cursor / Claude Code** — asystent kodowania, debugging, refaktoryzacja
 - **OpenAI GPT-4o-mini** — silnik analizy dokumentów (runtime, nie development)
+- **Tesseract.js** — OCR klient-side dla skanów PDF (F-10)
 
 ## Kluczowe prompty
 
@@ -32,19 +33,21 @@ keyPoints 3-7 elementów, date nullable.
 ```
 **Wynik:** Kompletny schemat Zod. Poprawka: AI początkowo nie dodało `.nullable()` do `date`.
 
-### 4. Komponent drag & drop
+### 4. Chunking długich dokumentów (F-08)
 ```
-Stwórz komponent React do uploadu PDF z drag & drop i file picker. 
-Walidacja: tylko PDF, max 10MB. Dostępność klawiatury, polskie komunikaty.
+Zaimplementuj podział długich PDF-ów na fragmenty ~25k znaków. Dziel na 
+granicy akapitów/zdań, analizuj każdy fragment osobno przez API, a potem 
+scal wyniki — deduplikuj keyPoints, entities, amounts, dates, keywords.
 ```
-**Wynik:** Komponent z pełną obsługą D&D, walidacją i a11y. Bez błędów.
+**Wynik:** Algorytm dzielenia z fallbackiem akapit → zdanie → twardy limit. Funkcja mergeResults łączy wyniki z deduplicją. AI poprawnie zaimplementowało sekwencyjne przetwarzanie fragmentów (żeby nie przekroczyć rate limitu).
 
-### 5. GitHub Actions workflow
+### 5. OCR dla skanów bez warstwy tekstowej (F-10)
 ```
-Napisz GitHub Actions workflow: lint (tsc + prettier) → test (vitest) → 
-build → deploy na GitHub Pages. Node 20.
+Dodaj fallback OCR gdy PDF nie ma warstwy tekstowej. Użyj Tesseract.js 
+client-side, renderuj strony na canvas w 2x skali, obsłuż polski i 
+angielski. Limit 20 stron OCR.
 ```
-**Wynik:** Workflow z trzema jobami i poprawną kolejnością zależności.
+**Wynik:** Dynamiczny import Tesseract.js (code splitting), renderowanie stron PDF na canvas, heurystyka wykrywania pustej warstwy tekstowej (< 50 znaków). AI zaproponowało skalę 2.0 dla lepszej jakości OCR — to poprawna decyzja.
 
 ## Gdzie AI się pomyliło i jak to naprawiłem
 
@@ -54,6 +57,10 @@ build → deploy na GitHub Pages. Node 20.
 
 3. **CORS w Vercel Function:** Pierwsza wersja nie obsługiwała preflight requests (OPTIONS). Dodałem obsługę OPTIONS z kodem 204.
 
+4. **TypeScript RenderParameters (pdfjs-dist):** Przy implementacji OCR, typ `RenderParameters` wymagał pola `canvas` oprócz `canvasContext`. Poprawiłem rzutowanie typu.
+
+5. **Chunking — próg tekstu:** Pierwsza wersja nie miała progu wykrywania pustego tekstu. Dodałem `isTextMeaningful()` z progiem 50 znaków.
+
 ## Podsumowanie
 
-AI było kluczowym narzędziem do szybkiego prototypowania i scaffoldingu. Każdy wygenerowany fragment kodu przeszedł review — sprawdzałem typy, logikę walidacji i edge cases. Główne poprawki dotyczyły kompatybilności wersji bibliotek i edge cases w schemacie danych.
+AI było kluczowym narzędziem do szybkiego prototypowania i scaffoldingu. Każdy wygenerowany fragment kodu przeszedł review — sprawdzałem typy, logikę walidacji i edge cases. Główne poprawki dotyczyły kompatybilności wersji bibliotek, edge cases w schemacie danych i typowania TypeScript. Wszystkie 26 testów przechodzą, linter (oxlint) czysty, build bez błędów.
