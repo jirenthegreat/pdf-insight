@@ -77,6 +77,7 @@ Zrób workflow GitHub Actions: lint (eslint + tsc + prettier), testy
 | 4 | **Zod strip unknown fields** | `z.object()` bez `.passthrough()` — brief mówi "pola można dodawać" | Dodanie `.passthrough()` do wszystkich 5 schematów |
 | 5 | **Brak VITE_API_URL w CI** | Workflow nie przekazywał zmiennej env do `npm run build` | Dodanie `env: VITE_API_URL` w kroku build |
 | 6 | **Worker path pdfjs-dist** | AI użył `pdf.worker.min.js`, nowa wersja wymaga `.mjs` | Sprawdzenie `node_modules/pdfjs-dist/build/` i poprawienie rozszerzenia |
+| 7 | **chunkInfo ignorowany przez serwer** | Frontend wysyłał `chunkInfo` (numer fragmentu) do API, ale serwer go nie odczytywał — AI nie wiedziało że analizuje fragment większego dokumentu | Dodanie destructuringu `chunkInfo` w `api/analyze.ts` i dopisanie "Fragment: 2/3" do wiadomości user |
 
 ## Podsumowanie
 
